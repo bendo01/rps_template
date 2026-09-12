@@ -1,0 +1,435 @@
+% !TEX root = rps_TTN60303_S1_Gizi.tex
+% !TEX program = pdflatex
+\documentclass[10pt,a4paper]{article}
+
+% ==============================================================================
+% PAKET DASAR & PENGATURAN HALAMAN
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Menggunakan font Times New Roman standar LaTeX
+\usepackage[a4paper, landscape, left=1.0cm, right=1.0cm, top=0.8cm, bottom=1.4cm, footskip=0.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% DEFINISI WARNA TEMA (Sesuai dengan Dokumen Asli ITEKES Tritunas)
+% ==============================================================================
+\definecolor{rpsblue}{RGB}{46, 116, 181}       % Warna aksen biru utama (#2E74B5)
+\definecolor{rpslightblue}{RGB}{217, 226, 243}  % Warna latar belakang header kolom
+\definecolor{rpsdarkblue}{RGB}{31, 78, 121}     % Warna teks aksen gelap
+\definecolor{rpsrowgray}{RGB}{247, 249, 252}    % Warna zebra baris tabel (opsional)
+
+% ==============================================================================
+% DEFINISI VARIABEL TEMPLATE (Mudah Diubah Untuk Mata Kuliah Lain)
+% ==============================================================================
+\newcommand{\namaInstitusi}{INSTITUT TEKNOLOGI KESEHATAN TRITUNAS NASIONAL}
+\newcommand{\namaFakultas}{}
+\newcommand{\namaProdi}{PROGRAM STUDI SARJANA STRATA 1 GIZI}
+\newcommand{\namaMK}{Sistem Teknologi Informasi}
+\newcommand{\kodeMK}{TTN60303}
+\newcommand{\rumpunMK}{Mata Kuliah Wajib Institusi / Umum}
+\newcommand{\bobotSKS}{3}
+\newcommand{\semester}{3}
+\newcommand{\tglPenyusunan}{12 September 2026}
+
+% Dosen Pengembang & Pejabat Pengesah
+\newcommand{\pengembangRPS}{Benny Leonard Enrico Panggabean S.Kom., M.T}
+\newcommand{\koordinatorRMK}{--}
+\newcommand{\ketuaProdi}{Ma'rifat Istiqa Mukty., S.KM., M.Kes}
+
+% Path Logo
+\newcommand{\pathLogo}{logo.png}
+
+% ==============================================================================
+% PENGATURAN HEADER & FOOTER
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\textit{Rencana Pembelajaran Semester (RPS) -- \namaMK}}
+\fancyfoot[C]{\footnotesize\thepage}
+\fancyfoot[R]{\footnotesize\textit{\namaInstitusi}}
+
+% ==============================================================================
+% PENGATURAN PARAGRAF & TABEL
+% ==============================================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Kolom dengan rata kiri dan pemenggalan kata otomatis yang rapi
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+% ==============================================================================
+% BAGIAN 1: IDENTITAS & KEPALA DOKUMEN RPS (HALAMAN 1)
+% TIDAK MENGGUNAKAN FLOATING TABLE AGAR TETAP PASTI BERADA DI HALAMAN PERTAMA
+% ==============================================================================
+\renewcommand{\arraystretch}{1.08}
+\noindent
+\small
+\begin{tabularx}{\textwidth}{|C{3.2cm}|p{2.4cm}|Y|C{2.8cm}|C{2.0cm}|C{3.4cm}|}
+\hline
+\rowcolor{rpslightblue}
+\parbox[c][2.4cm][c]{3.2cm}{%
+  \centering\includegraphics[height=2.0cm, width=2.0cm, keepaspectratio]{\pathLogo}%
+} &
+\multicolumn{5}{c|}{%
+  \parbox[c][2.4cm][c]{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}{%
+    \centering
+    \textbf{\Large RENCANA PEMBELAJARAN SEMESTER (RPS)}\\[0.25em]
+    \textbf{\large \namaProdi}\\[0.25em]
+    \textbf{\large \namaInstitusi}%
+  }%
+} \\
+\hline
+
+% Baris Informasi Mata Kuliah
+\rowcolor{rpsblue}
+\multicolumn{2}{|c|}{\textbf{\color{white}Kode Kuliah}} &
+\textbf{\color{white}Nama Matakuliah} &
+\textbf{\color{white}Rumpun Mata Kuliah} &
+\textbf{\color{white}Bobot (SKS)} &
+\textbf{\color{white}Semester / Tanggal} \\
+\hline
+\multicolumn{2}{|l|}{\kodeMK} &
+\textbf{\namaMK} &
+\rumpunMK &
+\bobotSKS &
+Sem: \semester{} / \tglPenyusunan \\
+\hline
+
+% Baris Otorisasi
+\rowcolor{rpslightblue}
+\textbf{Otorisasi} &
+\multicolumn{5}{c|}{%
+  \parbox[c]{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} p{0.32\linewidth}|p{0.32\linewidth}|p{0.32\linewidth} @{}}
+      \centering\textbf{Pengembang RPS} &
+      \centering\textbf{Koordinator RMK} &
+      \centering\textbf{Ketua Program Studi}
+    \end{tabular*}%
+  }%
+} \\
+\hline
+\rowcolor{white}
+&
+\multicolumn{5}{c|}{%
+  \parbox[c]{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} p{0.32\linewidth}|p{0.32\linewidth}|p{0.32\linewidth} @{}}
+      \rule{0pt}{1.0cm}\centering\textbf{\pengembangRPS} &
+      \rule{0pt}{1.0cm}\centering\textbf{\koordinatorRMK} &
+      \rule{0pt}{1.0cm}\centering\textbf{\ketuaProdi}
+    \end{tabular*}%
+  }%
+} \\
+\hline
+
+% Capaian Pembelajaran (CPL & CPMK)
+\rowcolor{rpslightblue}
+\textbf{CPL-Prodi} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{Peserta Didik memiliki pengetahuan tentang pengetahuan secara umum tentang teknologi informasi.} \\
+\hline
+\rowcolor{rpslightblue}
+\textbf{CP-MK} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{Mahasiswa mampu memahami dan memberikan solusi dalam bentuk luaran sederhana dalam bentuk berkas lunak.} \\
+\hline
+
+% Deskripsi Singkat MK
+\rowcolor{rpslightblue}
+\textbf{Deskripsi Singkat MK} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{Mata kuliah ini menyediakan proses belajar mahasiswa aktif untuk memberikan pemahaman secara analitis kepada mahasiswa tentang pengertian konsep dasar, pola pikir dan dasar pengetahuan dalam pembuatan berkas lunak dengan menggunakan alat bantu pengolah kata dan pengolah data yang umum digunakan, dimana capaian yang diinginkan peserta didik dapat membuat berkas lunak yang berisi data yang diolah menjadi informasi yang dapat berguna bagi pihak-pihak yang berkepentingan.} \\
+\hline
+
+% Materi Pembelajaran / Pokok Bahasan
+\rowcolor{rpslightblue}
+\textbf{Materi Pembelajaran / Pokok Bahasan} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}[label=\arabic*., nosep, leftmargin=*]
+    \item Kontrak Perkuliahan
+    \item Komputer dan Sejarahnya
+    \item Internet dan Sejarahnya
+    \item Pengenalan Perangkat Lunak untuk membuat berkas lunak
+    \item Pengenalan aplikasi pengolah kata
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}[label=\arabic*., nosep, leftmargin=*, start=6]
+    \item Format pembuatan berkas lunak dengan pengolah kata
+    \item Pengenalan aplikasi lembar kerja
+    \item Penggunaan aritmetika sederhana pada aplikasi lembar kerja
+    \item Penggunaan fungsi--fungsi pada aplikasi lembar kerja
+    \item Membuat papan informasi yang berisi bagan sederhana untuk membantu mengambil keputusan
+\end{enumerate}
+\end{minipage}
+} \\
+\hline
+
+% Pustaka
+\rowcolor{rpslightblue}
+\textbf{Pustaka} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{
+\textbf{Utama \& Pendukung}: Buku referensi Pengantar Teknologi Informasi, modul praktikum pengolah kata \& lembar kerja.
+} \\
+\hline
+
+% Media Pembelajaran
+\rowcolor{rpslightblue}
+\textbf{Media Pembelajaran} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{
+\textbf{Perangkat Keras}: Laptop \& LCD Proyektor \quad$\vert$\quad \textbf{Perangkat Lunak}: Aplikasi Pengolah Kata \& Aplikasi Lembar Kerja.
+} \\
+\hline
+
+% Dosen Pengampu & MK Syarat
+\rowcolor{rpslightblue}
+\textbf{Dosen Pengampu} &
+\multicolumn{2}{l|}{\textbf{\pengembangRPS}} &
+\multicolumn{2}{l|}{\textbf{Mata Kuliah Syarat:}} &
+Tidak ada \\
+\hline
+\end{tabularx}
+
+\clearpage
+
+% ==============================================================================
+% BAGIAN 2: MATRIKS RENCANA PEMBELAJARAN SEMESTER (MINGGUAN)
+% Menggunakan xltabular agar tabel otomatis membelah halaman dan mengulang header
+% ==============================================================================
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{xltabular}{\textwidth}{|C{1.3cm}|Y|L{4.6cm}|C{3.2cm}|Y|C{1.6cm}|}
+\hline
+% HEADER HALAMAN PERTAMA TABEL MINGGUAN
+\rowcolor{rpsblue}
+\textbf{\color{white}Minggu ke-} &
+\textbf{\color{white}Sub-CP-MK\newline(Kemampuan Akhir yang Diharapkan)} &
+\textbf{\color{white}Indikator Penilaian} &
+\textbf{\color{white}Bentuk \& Metode Pembelajaran} &
+\textbf{\color{white}Materi Pembelajaran} &
+\textbf{\color{white}Bobot Penilaian} \\
+\hline
+\rowcolor{rpslightblue}
+\textbf{(1)} & \textbf{(2)} & \textbf{(3)} & \textbf{(4)} & \textbf{(5)} & \textbf{(6)} \\
+\hline
+\endfirsthead
+
+% HEADER UNTUK HALAMAN SELANJUTNYA (REPEATED HEADER)
+\multicolumn{6}{l}{\footnotesize\textit{\color{rpsdarkblue}Lanjutan: Matriks Rencana Pembelajaran Semester -- \namaMK}} \\[0.4em]
+\hline
+\rowcolor{rpsblue}
+\textbf{\color{white}Minggu ke-} &
+\textbf{\color{white}Sub-CP-MK\newline(Kemampuan Akhir yang Diharapkan)} &
+\textbf{\color{white}Indikator Penilaian} &
+\textbf{\color{white}Bentuk \& Metode Pembelajaran} &
+\textbf{\color{white}Materi Pembelajaran} &
+\textbf{\color{white}Bobot Penilaian} \\
+\hline
+\rowcolor{rpslightblue}
+\textbf{(1)} & \textbf{(2)} & \textbf{(3)} & \textbf{(4)} & \textbf{(5)} & \textbf{(6)} \\
+\hline
+\endhead
+
+% FOOTER SEMENTARA PADA TIAP HALAMAN
+\hline
+\multicolumn{6}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya\dots}} \\
+\endfoot
+
+% FOOTER TERAKHIR
+\hline
+\endlastfoot
+
+% ------------------------------------------------------------------------------
+% MINGGU 1
+% ------------------------------------------------------------------------------
+\textbf{1} &
+\begin{itemize}[nosep, leftmargin=*]
+    \item Peserta Didik mengetahui capaian yang diinginkan melalui matakuliah ini.
+    \item Peserta Didik mampu memahami struktur perkuliahan, tugas, UTS dan UAS.
+    \item Memahami hak dan kewajiban Peserta Didik selama perkuliahan.
+\end{itemize} &
+Setiap pertanyaan dari peserta didik tentang RPS dan Kontrak Kuliah terjawab. &
+Ceramah, Tanya jawab &
+RPS, Kontrak Kuliah, anatomi umum sebuah aplikasi sederhana, pengenalan Bahasa pemrograman GO. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 2
+% ------------------------------------------------------------------------------
+\textbf{2} &
+Peserta didik memiliki pengetahuan tentang sejarah komputer. &
+Adanya responsi dari peserta didik terhadap materi yang diberikan. &
+Ceramah, Tanya jawab &
+Sejarah Komputer dari mekanik hingga elektronik. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 3
+% ------------------------------------------------------------------------------
+\textbf{3} &
+Peserta didik memiliki pengetahuan tentang sejarah internet. &
+Adanya responsi dari peserta didik terhadap materi yang diberikan. &
+Ceramah, Tanya jawab &
+Sejarah Internet. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 4
+% ------------------------------------------------------------------------------
+\textbf{4} &
+Peserta Didik memiliki pengetahuan tentang aplikasi yang dipergunakan. &
+Adanya responsi dari peserta didik terhadap materi yang diberikan. &
+Ceramah, Tanya jawab &
+Pengantar Aplikasi Pengolah kata dan Lembar Kerja. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 5
+% ------------------------------------------------------------------------------
+\textbf{5} &
+Peserta didik memiliki pengetahuan aplikasi pengolah kata. &
+Adanya responsi dari peserta didik terhadap materi yang diberikan. &
+Ceramah, Tanya jawab &
+Format dokumen dengan aplikasi pengolah kata. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 6
+% ------------------------------------------------------------------------------
+\textbf{6} &
+Peserta didik memiliki pengetahuan format dokumen dan dokumen penelitian aplikasi pengolah data. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Modul tambahan untuk kebutuhan dokumen penelitian dengan aplikasi pengolah data. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 7
+% ------------------------------------------------------------------------------
+\textbf{7} &
+Peserta Didik merespon terhadap materi yang telah diberikan tentang aplikasi pengolah kata. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Responsi Peserta Didik. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 8: UJIAN TENGAH SEMESTER (UTS)
+% ------------------------------------------------------------------------------
+\rowcolor{rpslightblue}
+\textbf{8} &
+\multicolumn{4}{c|}{\textbf{UJIAN TENGAH SEMESTER (UTS) -- Evaluasi Capaian Pembelajaran Minggu 1 s/d 7}} &
+\textbf{40\%} \\
+\hline
+\pagebreak
+
+% ------------------------------------------------------------------------------
+% MINGGU 9
+% ------------------------------------------------------------------------------
+\textbf{9} &
+Peserta didik memiliki pengetahuan antarmuka aplikasi pengolah data. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Penjelasan Antarmuka aplikasi pengolah data. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 10
+% ------------------------------------------------------------------------------
+\textbf{10} &
+Peserta didik memiliki pengetahuan penggunaan aritmetika sederhana pada aplikasi pengolah data. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Penjelasan tentang aritmetika sederhana pada aplikasi pengolah data. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 11
+% ------------------------------------------------------------------------------
+\textbf{11} &
+Peserta didik memiliki pengetahuan penggunaan fungsi--fungsi pada aplikasi pengolah data. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Penjelasan tentang fungsi--fungsi pada aplikasi pengolah data. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 12
+% ------------------------------------------------------------------------------
+\textbf{12} &
+Peserta didik memiliki kemampuan membuat papan informasi yang berisi bagan sederhana untuk membantu mengambil keputusan. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Penjelasan pembuatan papan informasi yang berisi bagan sederhana untuk membantu mengambil keputusan. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 13
+% ------------------------------------------------------------------------------
+\textbf{13} &
+Peserta didik meresponsi bahan pembelajaran yang pernah diberikan. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Responsi Peserta Didik. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 14
+% ------------------------------------------------------------------------------
+\textbf{14} &
+Peserta didik meresponsi dari studi kasus yang diberikan. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Studi Kasus. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 15
+% ------------------------------------------------------------------------------
+\textbf{15} &
+Peserta didik meresponsi dari studi kasus yang diberikan. &
+Adanya responsi dari peserta didik. &
+Ceramah, Tanya jawab &
+Studi Kasus. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 16: UJIAN AKHIR SEMESTER (UAS)
+% ------------------------------------------------------------------------------
+\rowcolor{rpslightblue}
+\textbf{16} &
+\multicolumn{4}{c|}{\textbf{UJIAN AKHIR SEMESTER (UAS) -- Evaluasi Komprehensif Capaian Pembelajaran Minggu 9 s/d 15}} &
+\textbf{40\%} \\
+\hline
+
+\end{xltabular}
+
+\end{document}

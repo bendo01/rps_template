@@ -1,0 +1,89 @@
+# ==============================================================================
+# LaTeX Auxiliary & Build Files
+# ==============================================================================
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.fmt
+*.fot
+*.gaux
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.ist
+*.loa
+*.lof
+*.log
+*.lot
+*.maf
+*.mlf*
+*.mlt*
+*.mtc*
+*.nav
+*.nlo
+*.nls
+*.out
+*.pag
+*.run.xml
+*.snm
+*.soc
+*.synctex
+*.synctex(busy)
+*.synctex.gz
+*.tdo
+*.thm
+*.toc
+*.tps
+*.upa
+*.upb
+*.vrb
+*.w18
+*.xdv
+
+# LaTeX minted & pythontex
+_minted-*
+*.pyg
+pythontex-files-*/
+
+# ==============================================================================
+# Build & Cache Directories (Tectonic / Latexmk / Editors)
+# ==============================================================================
+.tectonic/
+build/
+dist/
+
+# Temporary test files & previews
+preview_*.png
+test_*
+temp.*
+
+# ==============================================================================
+# Editor & OS Metadata
+# ==============================================================================
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# VS Code (keep settings if shared, ignore workspace cache)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# ==============================================================================
+# Compiled Output (PDF)
+# ==============================================================================
+# Uncomment the line below if you want to exclude generated PDFs from Git:
+# *.pdf
