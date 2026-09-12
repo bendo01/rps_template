@@ -1,0 +1,440 @@
+% !TEX root = rps_TTN60303_S1_TeknikKeselamatan.tex
+% !TEX program = pdflatex
+\documentclass[10pt,a4paper]{article}
+
+% ==============================================================================
+% PAKET DASAR & PENGATURAN HALAMAN
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx} % Menggunakan font Times New Roman standar LaTeX
+\usepackage[a4paper, landscape, left=1.0cm, right=1.0cm, top=0.8cm, bottom=1.4cm, footskip=0.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ==============================================================================
+% DEFINISI WARNA TEMA (Sesuai dengan Dokumen Asli ITEKES Tritunas)
+% ==============================================================================
+\definecolor{rpsblue}{RGB}{46, 116, 181}       % Warna aksen biru utama (#2E74B5)
+\definecolor{rpslightblue}{RGB}{217, 226, 243}  % Warna latar belakang header kolom
+\definecolor{rpsdarkblue}{RGB}{31, 78, 121}     % Warna teks aksen gelap
+\definecolor{rpsrowgray}{RGB}{247, 249, 252}    % Warna zebra baris tabel (opsional)
+
+% ==============================================================================
+% DEFINISI VARIABEL TEMPLATE (Mudah Diubah Untuk Mata Kuliah Lain)
+% ==============================================================================
+\newcommand{\namaInstitusi}{INSTITUT TEKNOLOGI KESEHATAN TRITUNAS NASIONAL}
+\newcommand{\namaFakultas}{}
+\newcommand{\namaProdi}{PROGRAM STUDI SARJANA STRATA 1 TEKNIK KESELAMATAN}
+\newcommand{\namaMK}{Sistem Teknologi Informasi}
+\newcommand{\kodeMK}{TTN60303}
+\newcommand{\rumpunMK}{Mata Kuliah Wajib Institusi / Umum}
+\newcommand{\bobotSKS}{3}
+\newcommand{\semester}{3}
+\newcommand{\tglPenyusunan}{12 September 2026}
+
+% Dosen Pengembang & Pejabat Pengesah
+\newcommand{\pengembangRPS}{Benny Leonard Enrico Panggabean S.Kom., M.T}
+\newcommand{\koordinatorRMK}{--}
+\newcommand{\ketuaProdi}{Asran., S.KM., M.Kes}
+
+% Path Logo
+\newcommand{\pathLogo}{logo.png}
+
+% ==============================================================================
+% PENGATURAN HEADER & FOOTER
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\textit{Rencana Pembelajaran Semester (RPS) -- \namaMK}}
+\fancyfoot[C]{\footnotesize\thepage}
+\fancyfoot[R]{\footnotesize\textit{\namaInstitusi}}
+
+% ==============================================================================
+% PENGATURAN PARAGRAF & TABEL
+% ==============================================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Kolom dengan rata kiri dan pemenggalan kata otomatis yang rapi
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+% ==============================================================================
+% BAGIAN 1: IDENTITAS & KEPALA DOKUMEN RPS (HALAMAN 1)
+% TIDAK MENGGUNAKAN FLOATING TABLE AGAR TETAP PASTI BERADA DI HALAMAN PERTAMA
+% ==============================================================================
+\renewcommand{\arraystretch}{1.08}
+\noindent
+\small
+\begin{tabularx}{\textwidth}{|C{3.2cm}|p{2.4cm}|Y|C{2.8cm}|C{2.0cm}|C{3.4cm}|}
+\hline
+\rowcolor{rpslightblue}
+\parbox[c][2.4cm][c]{3.2cm}{%
+  \centering\includegraphics[height=2.0cm, width=2.0cm, keepaspectratio]{\pathLogo}%
+} &
+\multicolumn{5}{c|}{%
+  \parbox[c][2.4cm][c]{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}{%
+    \centering
+    \textbf{\Large RENCANA PEMBELAJARAN SEMESTER (RPS)}\\[0.25em]
+    \textbf{\large \namaProdi}\\[0.25em]
+    \textbf{\large \namaInstitusi}%
+  }%
+} \\
+\hline
+
+% Baris Informasi Mata Kuliah
+\rowcolor{rpsblue}
+\multicolumn{2}{|c|}{\textbf{\color{white}Kode Kuliah}} &
+\textbf{\color{white}Nama Matakuliah} &
+\textbf{\color{white}Rumpun Mata Kuliah} &
+\textbf{\color{white}Bobot (SKS)} &
+\textbf{\color{white}Semester / Tanggal} \\
+\hline
+\multicolumn{2}{|l|}{\kodeMK} &
+\textbf{\namaMK} &
+\rumpunMK &
+\bobotSKS &
+Sem: \semester{} / \tglPenyusunan \\
+\hline
+
+% Baris Otorisasi
+\rowcolor{rpslightblue}
+\textbf{Otorisasi} &
+\multicolumn{5}{c|}{%
+  \parbox[c]{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} p{0.32\linewidth}|p{0.32\linewidth}|p{0.32\linewidth} @{}}
+      \centering\textbf{Pengembang RPS} &
+      \centering\textbf{Koordinator RMK} &
+      \centering\textbf{Ketua Program Studi}
+    \end{tabular*}%
+  }%
+} \\
+\hline
+\rowcolor{white}
+&
+\multicolumn{5}{c|}{%
+  \parbox[c]{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}{%
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}} p{0.32\linewidth}|p{0.32\linewidth}|p{0.32\linewidth} @{}}
+      \rule{0pt}{1.0cm}\centering\textbf{\pengembangRPS} &
+      \rule{0pt}{1.0cm}\centering\textbf{\koordinatorRMK} &
+      \rule{0pt}{1.0cm}\centering\textbf{\ketuaProdi}
+    \end{tabular*}%
+  }%
+} \\
+\hline
+
+% Capaian Pembelajaran (CPL & CPMK)
+\rowcolor{rpslightblue}
+\textbf{CPL-Prodi} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{%
+  \textbf{Sikap (S)}: Bertanggung jawab, berintegritas, dan mematuhi etika profesi keselamatan kerja serta norma keteknikan dalam pemanfaatan teknologi informasi untuk keselamatan manusia, keamanan aset industri, dan kelestarian lingkungan. \quad$\vert$\quad
+  \textbf{Pengetahuan (P)}: Menguasai konsep dasar arsitektur sistem teknologi informasi, manajemen basis data K3, komputasi statistik kecelakaan kerja, prinsip pemodelan simulasi bahaya proses industri (ALOHA/CAMEO), serta arsitektur Internet of Things (IoT) dan sistem manajemen K3 digital (SMK3/ISO 45001). \quad$\vert$\quad
+  \textbf{Keterampilan Khusus (KK)}: Mampu mengoperasikan perangkat lunak analitik data keselamatan (spreadsheet tingkat lanjut, safety KPI dashboard), perangkat lunak pemodelan konsekuensi bahaya industri (ALOHA/CAMEO Chemicals, diagram BowTie), serta merancang dan mengintegrasikan sistem informasi inspeksi digital, pelaporan insiden, dan izin kerja elektronik (e-PTW).
+} \\
+\hline
+\rowcolor{rpslightblue}
+\textbf{CP-MK} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{%
+  Mahasiswa mampu menerapkan konsep dan perangkat sistem teknologi informasi secara terampil, analitis, dan beretika dalam pengelolaan basis data K3, analisis statistik kecelakaan kerja (leading \& lagging indicators), visualisasi metrik keselamatan (risk matrix \& safety performance dashboard), pemodelan simulasi bahaya proses industri (pelepasan zat toksik, kebakaran, ledakan menggunakan ALOHA/CAMEO), serta penerapan platform manajemen K3 digital dan sensorika cerdas (Industrial IoT \& Smart Safety).
+} \\
+\hline
+
+% Deskripsi Singkat MK
+\rowcolor{rpslightblue}
+\textbf{Deskripsi Singkat MK} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{%
+  Mata kuliah Sistem Teknologi Informasi membekali mahasiswa Program Studi Sarjana (S1) Teknik Keselamatan dengan pemahaman teoretis dan keterampilan komputasi terapan untuk mendukung rekayasa serta manajemen Keselamatan dan Kesehatan Kerja (K3) di era Industri 4.0. Ruang lingkup perkuliahan mencakup konsep sistem informasi keselamatan kerja (Safety Management Information System), penelusuran regulasi/standar K3 digital dan manajemen sitasi ilmiah (Mendeley/Zotero), dokumentasi digital analisis risiko (HIRADC, JSA, ERP), manajemen basis data insiden dan kalkulasi metrik keselamatan (LTIFR, SR) dengan spreadsheet, perancangan dashboard interaktif KPI keselamatan industri, pemodelan konsekuensi pelepasan bahan kimia toksik dan ledakan menggunakan software ALOHA dan CAMEO Chemicals, diagram BowTie risiko industri, sistem izin kerja elektronik (e-PTW) dan inspeksi mobile, pengenalan sensor cerdas dan Industrial IoT (IIoT/Smart PPE), pemantauan keselamatan berbasis computer vision/AI, serta tata kelola keamanan siber pada sistem kendali industri (OT Security) dan etika privasi data K3.
+} \\
+\hline
+
+% Materi Pembelajaran / Pokok Bahasan
+\rowcolor{rpslightblue}
+\textbf{Materi Pembelajaran / Pokok Bahasan} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}[label=\arabic*., nosep, leftmargin=*]
+    \item Konsep Sistem \& Teknologi Informasi dalam Rekayasa dan Manajemen K3
+    \item Penelusuran Regulasi Standar K3 Digital \& Manajemen Sitasi (Mendeley/Zotero)
+    \item Dokumentasi Digital Analisis Bahaya (HIRADC, JSA) \& Tanggap Darurat (ERP)
+    \item Manajemen \& Validasi Basis Data Pelaporan Insiden K3 pada Spreadsheet
+    \item Komputasi Metrik \& Statistik Keselamatan Kerja (LTIFR, SR, Leading/Lagging)
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}[label=\arabic*., nosep, leftmargin=*, start=6]
+    \item Integrasi Basis Data B3 \& Lembar Data Keselamatan (SDS/GHS) Digital
+    \item Perancangan Visualisasi Grafik \& Dashboard Interaktif Kinerja K3
+    \item Pemodelan \& Simulasi Bahaya Toksik/Ledakan Menggunakan ALOHA \& CAMEO
+    \item Sistem Manajemen K3 Digital (EHS Platform), e-PTW, \& Mobile Safety Audit
+    \item Arsitektur Industrial IoT (IIoT), Sensorika Cerdas K3, \& Keamanan Siber OT
+\end{enumerate}
+\end{minipage}
+} \\
+\hline
+
+% Pustaka
+\rowcolor{rpslightblue}
+\textbf{Pustaka} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{
+\textbf{Utama}: (1) Crowl, D. A., \& Louvar, J. F. (2019). \textit{Chemical Process Safety: Fundamentals with Applications} (4th ed.). Pearson Education. (2) NOAA \& EPA. (2022). \textit{ALOHA \& CAMEO Software Suite Technical Documentation}. National Oceanic and Atmospheric Administration. (3) Hughes, P., \& Ferrett, E. (2020). \textit{Introduction to Health and Safety at Work} (7th ed.). Routledge. (4) Badri, A., et al. (2018). \textit{Occupational health and safety in the industry 4.0 era}. Safety Science, 109, 403-411. (5) PP No. 50 Th 2012 (SMK3) \& Permenaker No. 5 Th 2018. \newline
+\textbf{Pendukung}: (1) CCPS. (2021). \textit{Guidelines for Process Safety Metrics \& Digital Safety Management Systems}. AIChE \& Wiley. (2) Modul Praktikum Sistem Teknologi Informasi Teknik Keselamatan, ITEKES Tritunas Nasional.
+} \\
+\hline
+
+% Media Pembelajaran
+\rowcolor{rpslightblue}
+\textbf{Media Pembelajaran} &
+\multicolumn{5}{p{\dimexpr\textwidth-3.2cm-4\tabcolsep-2\arrayrulewidth\relax}|}{
+\textbf{Perangkat Keras}: Komputer/Laptop, LCD Proyektor, Laboratorium Komputer, Demo Perangkat Sensor Gas/Lingkungan Kerja. \quad$\vert$\quad \textbf{Perangkat Lunak}: Perangkat Lunak Perkantoran (MS Word, Excel/Spreadsheet), ALOHA \& CAMEO Chemicals Suite (NOAA/EPA), Mendeley/Zotero, Software BowTie/FTA, Web Browser (Portal Regulasi K3 / OSHA / Kemnaker).
+} \\
+\hline
+
+% Dosen Pengampu & MK Syarat
+\rowcolor{rpslightblue}
+\textbf{Dosen Pengampu} &
+\multicolumn{2}{l|}{\textbf{\pengembangRPS}} &
+\multicolumn{2}{l|}{\textbf{Mata Kuliah Syarat:}} &
+Tidak ada \\
+\hline
+\end{tabularx}
+
+\clearpage
+
+% ==============================================================================
+% BAGIAN 2: MATRIKS RENCANA PEMBELAJARAN SEMESTER (MINGGUAN)
+% Menggunakan xltabular agar tabel otomatis membelah halaman dan mengulang header
+% ==============================================================================
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{xltabular}{\textwidth}{|C{1.3cm}|Y|L{4.6cm}|C{3.2cm}|Y|C{1.6cm}|}
+\hline
+% HEADER HALAMAN PERTAMA TABEL MINGGUAN
+\rowcolor{rpsblue}
+\textbf{\color{white}Minggu ke-} &
+\textbf{\color{white}Sub-CP-MK\newline(Kemampuan Akhir yang Diharapkan)} &
+\textbf{\color{white}Indikator Penilaian} &
+\textbf{\color{white}Bentuk \& Metode Pembelajaran} &
+\textbf{\color{white}Materi Pembelajaran} &
+\textbf{\color{white}Bobot Penilaian} \\
+\hline
+\rowcolor{rpslightblue}
+\textbf{(1)} & \textbf{(2)} & \textbf{(3)} & \textbf{(4)} & \textbf{(5)} & \textbf{(6)} \\
+\hline
+\endfirsthead
+
+% HEADER UNTUK HALAMAN SELANJUTNYA (REPEATED HEADER)
+\multicolumn{6}{l}{\footnotesize\textit{\color{rpsdarkblue}Lanjutan: Matriks Rencana Pembelajaran Semester -- \namaMK}} \\[0.4em]
+\hline
+\rowcolor{rpsblue}
+\textbf{\color{white}Minggu ke-} &
+\textbf{\color{white}Sub-CP-MK\newline(Kemampuan Akhir yang Diharapkan)} &
+\textbf{\color{white}Indikator Penilaian} &
+\textbf{\color{white}Bentuk \& Metode Pembelajaran} &
+\textbf{\color{white}Materi Pembelajaran} &
+\textbf{\color{white}Bobot Penilaian} \\
+\hline
+\rowcolor{rpslightblue}
+\textbf{(1)} & \textbf{(2)} & \textbf{(3)} & \textbf{(4)} & \textbf{(5)} & \textbf{(6)} \\
+\hline
+\endhead
+
+% FOOTER SEMENTARA PADA TIAP HALAMAN
+\hline
+\multicolumn{6}{r}{\footnotesize\textit{Bersambung ke halaman berikutnya\dots}} \\
+\endfoot
+
+% FOOTER TERAKHIR
+\hline
+\endlastfoot
+
+% ------------------------------------------------------------------------------
+% MINGGU 1
+% ------------------------------------------------------------------------------
+\textbf{1} &
+Mahasiswa mampu memahami silabus, kontrak kuliah, serta peran strategis sistem dan teknologi informasi dalam rekayasa keselamatan kerja (\textit{safety engineering}). &
+Ketepatan menjelaskan peran IT/OT dalam mitigasi risiko kecelakaan kerja, konsep K3 di era Industri 4.0, dan kepatuhan tata tertib perkuliahan. &
+Kuliah Interaktif, Diskusi\newline\textit{(TM: 1x(3x50'))} &
+Kontrak perkuliahan, RPS, ruang lingkup teknologi informasi keselamatan kerja (\textit{Safety Informatics}), arsitektur IT/OT, dan pengantar \textit{Safety Management Information System} (SMIS). &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 2
+% ------------------------------------------------------------------------------
+\textbf{2} &
+Mahasiswa mampu menelusuri regulasi standar K3 digital dan mengelola referensi ilmiah keteknikan menggunakan \textit{reference manager}. &
+Keterampilan mencari standar K3 (OSHA, NFPA, Kemnaker, ScienceDirect); ketepatan sitasi dan kompilasi bibliografi otomatis dengan Mendeley/Zotero. &
+Kuliah, Demonstrasi \& Praktikum\newline\textit{(TM: 1x(3x50'))} &
+Basis data regulasi keteknikan dan K3 digital, teknik pencarian boolean, instalasi Mendeley/Zotero, manajemen metadata standar teknis, sitasi, dan pembuatan daftar pustaka otomatis. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 3
+% ------------------------------------------------------------------------------
+\textbf{3} &
+Mahasiswa mampu menyusun dokumen teknis rekayasa keselamatan (HIRADC, JSA, dan SOP K3) secara terstandar menggunakan aplikasi pengolah kata. &
+Kerapian tata letak dokumen teknis keselamatan kerja, perancangan formulir HIRADC/JSA, pemanfaatan \textit{heading styles}, dan alur tanggap darurat. &
+Kuliah \& Praktikum Laboratorium\newline\textit{(TM: 1x(3x50'))} &
+Format dokumen teknis K3 profesional, template digital penilaian risiko (HIRADC/IBPR), formulir \textit{Job Safety Analysis} (JSA), matriks risiko, dan diagram alir prosedur tanggap darurat (ERP). &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 4
+% ------------------------------------------------------------------------------
+\textbf{4} &
+Mahasiswa mampu mengelola, merapikan, dan memvalidasi basis data pelaporan insiden/kecelakaan kerja pada aplikasi lembar kerja (\textit{spreadsheet}). &
+Ketepatan menyusun struktur tabel log insiden (\textit{accident log}), validasi input data (\textit{dropdown list}), pembersihan data, dan proteksi lembar kerja K3. &
+Praktikum Terbimbing \& Tugas 1\newline\textit{(TM: 1x(3x50'))} &
+Struktur database insiden K3 (kategori bahaya, tipe cedera Heinrich/Bird), teknik entri data, fitur \textit{Data Validation}, fungsi teks, filter data, dan pengamanan lembar kerja K3. &
+\textbf{5\%} \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 5
+% ------------------------------------------------------------------------------
+\textbf{5} &
+Mahasiswa mampu menerapkan formula matematika, logika, dan statistik terapan untuk komputasi metrik keselamatan kerja (\textit{safety metrics}). &
+Ketepatan formula indeks kecelakaan kerja (FR, SR, LTIFR), jam kerja orang (JKO), dan formula logika bertingkat untuk klasifikasi tingkat keparahan insiden. &
+Kuliah \& Praktikum Komputer\newline\textit{(TM: 1x(3x50'))} &
+Komputasi metrik K3: \textit{Frequency Rate} (FR), \textit{Severity Rate} (SR), LTIFR, perhitungan jam kerja aman (\textit{safe man-hours}), rumus logika \texttt{IF} bertingkat, \texttt{COUNTIFS}, dan \texttt{SUMIFS}. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 6
+% ------------------------------------------------------------------------------
+\textbf{6} &
+Mahasiswa mampu menerapkan fungsi pencarian data (\texttt{VLOOKUP}/\texttt{XLOOKUP}) untuk integrasi katalog Bahan Berbahaya dan Beracun (B3) serta Lembar Data Keselamatan (SDS). &
+Keberhasilan integrasi katalog bahan kimia dengan database bahaya GHS/SDS, penentuan batas paparan (NAB/TLV), dan kalkulasi otomatis kompatibilitas penyimpanan B3. &
+Praktikum Terbimbing\newline\textit{(TM: 1x(3x50'))} &
+Integrasi basis data digital B3 dan \textit{Safety Data Sheet} (SDS), fungsi \texttt{VLOOKUP}, \texttt{XLOOKUP}, \texttt{INDEX-MATCH}, klasifikasi piktogram GHS, dan peringatan dini inkompatibilitas kimia. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 7
+% ------------------------------------------------------------------------------
+\textbf{7} &
+Mahasiswa mampu merancang visualisasi matriks risiko dan \textit{dashboard} interaktif pemantauan kinerja keselamatan kerja industri. &
+Ketepatan visualisasi grafik tren insiden, pembuatan \textit{heat map} matriks risiko 5x5, pemanfaatan \textit{Pivot Table}, \textit{Pivot Chart}, dan \textit{slicer} multi-kategori. &
+Praktikum Terbimbing \& Kuis 1\newline\textit{(TM: 1x(3x50'))} &
+Prinsip visualisasi data keselamatan industri, pembuatan matriks risiko interaktif, desain \textit{Executive Safety Dashboard} dengan Pivot Table, slicer, dan tren indikator kinerja K3. &
+\textbf{10\%} \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 8: UJIAN TENGAH SEMESTER (UTS)
+% ------------------------------------------------------------------------------
+\rowcolor{rpslightblue}
+\textbf{8} &
+\multicolumn{4}{c|}{\textbf{UJIAN TENGAH SEMESTER (UTS) -- Evaluasi Praktik Analisis Data K3 \& Teori Komputasi (Minggu 1 s/d 7)}} &
+\textbf{30\%} \\
+\hline
+\pagebreak
+
+% ------------------------------------------------------------------------------
+% MINGGU 9
+% ------------------------------------------------------------------------------
+\textbf{9} &
+Mahasiswa mampu memahami arsitektur sistem manajemen K3 digital (\textit{EHS Software}), alur izin kerja elektronik (e-PTW), dan sistem inspeksi K3 mobile. &
+Ketepatan menjelaskan alur otorisasi digital \textit{Permit to Work} (e-PTW), integrasi isolasi energi (LOTO digital), dan perancangan checklist inspeksi keselamatan berbasis mobile. &
+Kuliah \& Studi Kasus\newline\textit{(TM: 1x(3x50'))} &
+Arsitektur software EHS/SMK3 digital, alur proses e-PTW, manajemen bahaya pekerjaan panas/ruang terbatas, dan pemanfaatan aplikasi inspeksi keselamatan lapangan. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 10
+% ------------------------------------------------------------------------------
+\textbf{10} &
+Mahasiswa mampu mengoperasikan software ALOHA dan CAMEO Chemicals untuk simulasi pelepasan bahan kimia toksik, kebakaran, dan ledakan. &
+Keterampilan konfigurasi data cuaca/atmosfer, seleksi bahan kimia CAMEO, skenario kebocoran tangki/pipa pada ALOHA, dan estimasi \textit{source strength}. &
+Kuliah \& Praktikum\newline\textit{(TM: 1x(3x50'))} &
+Paket CAMEO Chemicals, arsitektur software ALOHA, input data meteorologi, stabilitas atmosfer, skenario pelepasan gas/cairan beracun, dan laju evaporasi cairan kimia. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 11
+% ------------------------------------------------------------------------------
+\textbf{11} &
+Mahasiswa mampu menganalisis pemetaan zona bahaya (\textit{threat zones}) hasil simulasi ALOHA dan mengintegrasikannya ke dokumen rencana tanggap darurat industri. &
+Ketepatan interpretasi kontur zona toksik (AEGL/ERPG), dispersi awan gas mudah terbakar, radiasi termal api (\textit{pool fire/BLEVE}), dan penentuan jarak aman evakuasi pekerja. &
+Praktikum \& Tugas 2\newline\textit{(TM: 1x(3x50'))} &
+Analisis kontur \textit{Threat Zone} (AEGL, ERPG, IDLH, LEL, radiasi termal), ekspor hasil simulasi ALOHA ke perangkat pemetaan/GIS (MARPLOT), dan rekomendasi zonasi evakuasi darurat. &
+\textbf{10\%} \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 12
+% ------------------------------------------------------------------------------
+\textbf{12} &
+Mahasiswa mampu merancang diagram pohon bahaya (\textit{Fault Tree Analysis} / FTA) dan pemodelan barier risiko (\textit{BowTie Analysis}) dengan software komputasi. &
+Ketepatan memodelkan skenario bahaya (\textit{threat}), peristiwa puncak (\textit{top event}), barier pencegahan/mitigasi, serta kalkulasi probabilitas kegagalan pada diagram FTA. &
+Kuliah \& Praktikum\newline\textit{(TM: 1x(3x50'))} &
+Konsep barier keselamatan kecelakaan fatal, pengoperasian software BowTie (struktur ancaman, barier, faktor degradasi), gerbang logika FTA, dan evaluasi keandalan barier K3. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 13
+% ------------------------------------------------------------------------------
+\textbf{13} &
+Mahasiswa mampu menganalisis arsitektur \textit{Industrial Internet of Things} (IIoT) dan jaringan sensor cerdas untuk pemantauan keselamatan kerja berisiko tinggi. &
+Ketepatan menjelaskan integrasi sensor gas nirkabel, sensor kebisingan/getaran, \textit{wearable smart PPE}, telemetri ruang terbatas, dan sistem peringatan darurat. &
+Kuliah \& Tugas 3\newline\textit{(TM: 1x(3x50'))} &
+Arsitektur IIoT untuk keselamatan industri, jenis sensor pemantau gas berbahaya (LEL, H2S, CO, O2), telemetri pekerja lapangan, \textit{smart wearable devices}, dan sistem alarm terintegrasi. &
+\textbf{10\%} \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 14
+% ------------------------------------------------------------------------------
+\textbf{14} &
+Mahasiswa mampu memahami konsep penerapan \textit{Computer Vision} dan \textit{Artificial Intelligence} (AI) dalam pengawasan otomatis kepatuhan K3 di area kerja. &
+Kemampuan menganalisis alur kerja deteksi kepatuhan APD (helm/rompi) via CCTV, batas perimeter aman (\textit{geofencing}), dan analisis prediktif potensi kecelakaan kerja. &
+Kuliah \& Studi Kasus\newline\textit{(TM: 1x(3x50'))} &
+Prinsip \textit{Computer Vision}/AI untuk K3: deteksi otomatis penggunaan APD, pengenalan perilaku tidak aman (\textit{unsafe acts}), \textit{virtual geofencing}, dan etika pengawasan kerja digital. &
+-- \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 15
+% ------------------------------------------------------------------------------
+\textbf{15} &
+Mahasiswa mampu menganalisis keamanan siber sistem kendali industri (\textit{Operational Technology / OT Security}) serta etika dan privasi data keselamatan kerja. &
+Ketepatan identifikasi ancaman siber terhadap sistem kendali/keselamatan industri (SCADA/SIS), keabsahan log insiden K3, dan kepatuhan privasi data medis pekerja. &
+Diskusi \& Tugas 4\newline\textit{(TM: 1x(3x50'))} &
+Keamanan siber industri (standar ISA/IEC 62443, proteksi SCADA/SIS dari gangguan), integritas \textit{audit trail} data K3, etika data medis, dan regulasi privasi data pekerja (UU PDP). &
+\textbf{5\%} \\
+\hline
+
+% ------------------------------------------------------------------------------
+% MINGGU 16: UJIAN AKHIR SEMESTER (UAS)
+% ------------------------------------------------------------------------------
+\rowcolor{rpslightblue}
+\textbf{16} &
+\multicolumn{4}{c|}{\textbf{UJIAN AKHIR SEMESTER (UAS) -- Evaluasi Komprehensif Desain Sistem \& Simulasi Teknologi Informasi K3 (Minggu 9 s/d 15)}} &
+\textbf{30\%} \\
+\hline
+
+\end{xltabular}
+
+\end{document}
